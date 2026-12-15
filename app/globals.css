@@ -382,3 +382,9 @@ html:has(.menu-painel[open]) { overflow: hidden; } /* trava a rolagem da página
 @media (prefers-reduced-motion: no-preference) {
   .conta::after { animation: conta 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
 }
+
+/* Botão flutuante do WhatsApp: um anel pulsa 2 vezes ao carregar e para */
+@keyframes pulso { from { opacity: 0.45; transform: scale(1); } to { opacity: 0; transform: scale(1.6); } }
+@media (prefers-reduced-motion: no-preference) {
+  .fab::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: var(--whats); pointer-events: none; animation: pulso 1.2s ease-out 1.2s 2 both; }
+}
