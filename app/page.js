@@ -52,9 +52,17 @@ const Logo = ({ className = "" }) => (
 
 // O mesmo traço curvo do logo, usado como detalhe decorativo de fundo.
 // `vectorEffect` mantém os pontos redondos mesmo quando o SVG é esticado (como no hero).
-const Trilha = ({ className = "", ...props }) => (
+// `desenha`: uma máscara com o mesmo traço (pathLength=1) revela os pontos aos poucos; o CSS anima o stroke-dashoffset.
+const TRACO = "M4 170C120 170 150 50 290 66s170 110 306 20";
+const Trilha = ({ className = "", desenha = false, ...props }) => (
   <svg className={`trilha ${className}`} viewBox="0 0 600 200" aria-hidden="true" {...props}>
-    <path d="M4 170C120 170 150 50 290 66s170 110 306 20" fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray="1 13" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+    {desenha && (
+      <mask id="trilha-desenho" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="200">
+        {/* sem non-scaling-stroke: com ele o pathLength é medido antes do esticamento e o traço para no meio */}
+        <path className="trilha-desenho" d={TRACO} pathLength="1" fill="none" stroke="#fff" strokeWidth="60" />
+      </mask>
+    )}
+    <path d={TRACO} mask={desenha ? "url(#trilha-desenho)" : undefined} fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray="1 13" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
   </svg>
 );
 
@@ -195,7 +203,7 @@ export default function Pagina() {
 
       <main id="conteudo">
         <section id="inicio" className="hero">
-          <Trilha className="trilha-hero" preserveAspectRatio="none" />
+          <Trilha className="trilha-hero" preserveAspectRatio="none" desenha />
           <div className="wrap hero-in">
             <div>
               <p className="sobre-titulo">Clínica odontológica no {end.bairro}, {site.cidade}/{site.uf}</p>

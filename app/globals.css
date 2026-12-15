@@ -349,3 +349,10 @@ html:has(.menu-painel[open]) { overflow: hidden; } /* trava a rolagem da página
   .hero-in > div:first-child > :nth-child(5) { animation-delay: 360ms; }
   .hero-in > div:first-child > :nth-child(6) { animation-delay: 450ms; }
 }
+
+/* Trilha do hero se desenhando (máscara em page.js) */
+.trilha-desenho { stroke-dasharray: 1; stroke-dashoffset: 0; }
+@keyframes desenha { from { stroke-dashoffset: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .trilha-desenho { animation: desenha 2.4s ease-in-out 0.3s both; }
+}
