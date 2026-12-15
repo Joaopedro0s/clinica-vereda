@@ -339,3 +339,52 @@ html:has(.menu-painel[open]) { overflow: hidden; } /* trava a rolagem da página
   .menu-painel[open] { animation: none; }
   .btn:hover, .btn:active, .cartao-hover:hover, .fab:hover { transform: none; }
 }
+
+/* Hero em cascata ao carregar: cada bloco do texto entra 90 ms depois do anterior. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in > div:first-child > * { animation: sobe 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .hero-in > div:first-child > :nth-child(2) { animation-delay: 90ms; }
+  .hero-in > div:first-child > :nth-child(3) { animation-delay: 180ms; }
+  .hero-in > div:first-child > :nth-child(4) { animation-delay: 270ms; }
+  .hero-in > div:first-child > :nth-child(5) { animation-delay: 360ms; }
+  .hero-in > div:first-child > :nth-child(6) { animation-delay: 450ms; }
+}
+
+/* Trilha do hero se desenhando (máscara em page.js) */
+.trilha-desenho { stroke-dasharray: 1; stroke-dashoffset: 0; }
+@keyframes desenha { from { stroke-dashoffset: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .trilha-desenho { animation: desenha 2.4s ease-in-out 0.3s both; }
+}
+
+/* Selo de avaliação "pousa" uma vez, depois da foto */
+@keyframes pousa {
+  from { opacity: 0; transform: translateY(-14px) scale(1.12) rotate(-5deg); }
+  65% { opacity: 1; transform: translateY(2px) scale(0.98) rotate(1deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .selo { animation: pousa 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both; }
+}
+
+/* Cartões de serviço: inclinação suave e brilho que segue o cursor (coordenadas vêm de CartoesTilt.js) */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .servicos .cartao { position: relative; isolation: isolate; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  .servicos .cartao-hover:hover { transform: perspective(900px) translateY(-2px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  .servicos .cartao::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(22rem circle at var(--x, 50%) var(--y, 50%), rgb(21 88 166 / 0.08), transparent 65%); opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+  .servicos .cartao:hover::before { opacity: 1; }
+}
+
+/* Números do hero contando (componente Conta em page.js): só CSS, via @property */
+@property --conta { syntax: "<integer>"; inherits: false; initial-value: 0; }
+.numeros .conta { color: inherit; font-size: inherit; } /* não herda o estilo de legenda de .numeros span */
+.conta::after { --conta: var(--ate); counter-reset: conta var(--conta); content: counter(conta); font-variant-numeric: tabular-nums; }
+@keyframes conta { from { --conta: var(--de); } }
+@media (prefers-reduced-motion: no-preference) {
+  .conta::after { animation: conta 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
+}
+
+/* Botão flutuante do WhatsApp: um anel pulsa 2 vezes ao carregar e para */
+@keyframes pulso { from { opacity: 0.45; transform: scale(1); } to { opacity: 0; transform: scale(1.6); } }
+@media (prefers-reduced-motion: no-preference) {
+  .fab::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: var(--whats); pointer-events: none; animation: pulso 1.2s ease-out 1.2s 2 both; }
+}

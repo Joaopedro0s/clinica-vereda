@@ -6,6 +6,7 @@ import {
 import { site, whatsappLink } from "../lib/site.mjs";
 import AgendamentoForm from "./AgendamentoForm";
 import Acordeao from "./Acordeao";
+import CartoesTilt from "./CartoesTilt";
 import MenuCelular from "./MenuCelular";
 
 // Fotos de licença livre, já em WebP em public/fotos. Créditos no rodapé.
@@ -52,10 +53,26 @@ const Logo = ({ className = "" }) => (
 
 // O mesmo traço curvo do logo, usado como detalhe decorativo de fundo.
 // `vectorEffect` mantém os pontos redondos mesmo quando o SVG é esticado (como no hero).
-const Trilha = ({ className = "", ...props }) => (
+// `desenha`: uma máscara com o mesmo traço (pathLength=1) revela os pontos aos poucos; o CSS anima o stroke-dashoffset.
+const TRACO = "M4 170C120 170 150 50 290 66s170 110 306 20";
+const Trilha = ({ className = "", desenha = false, ...props }) => (
   <svg className={`trilha ${className}`} viewBox="0 0 600 200" aria-hidden="true" {...props}>
-    <path d="M4 170C120 170 150 50 290 66s170 110 306 20" fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray="1 13" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+    {desenha && (
+      <mask id="trilha-desenho" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="200">
+        {/* sem non-scaling-stroke: com ele o pathLength é medido antes do esticamento e o traço para no meio */}
+        <path className="trilha-desenho" d={TRACO} pathLength="1" fill="none" stroke="#fff" strokeWidth="60" />
+      </mask>
+    )}
+    <path d={TRACO} mask={desenha ? "url(#trilha-desenho)" : undefined} fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray="1 13" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
   </svg>
+);
+
+// Número que conta só com CSS (@property --conta em globals.css). Leitores de tela recebem o valor do .sr.
+const Conta = ({ de = 0, ate }) => (
+  <>
+    <span className="conta" aria-hidden="true" style={{ "--de": de, "--ate": ate }} />
+    <span className="sr">{ate}</span>
+  </>
 );
 
 const Ic = ({ i: Icone, className = "" }) => (
@@ -195,7 +212,7 @@ export default function Pagina() {
 
       <main id="conteudo">
         <section id="inicio" className="hero">
-          <Trilha className="trilha-hero" preserveAspectRatio="none" />
+          <Trilha className="trilha-hero" preserveAspectRatio="none" desenha />
           <div className="wrap hero-in">
             <div>
               <p className="sobre-titulo">Clínica odontológica no {end.bairro}, {site.cidade}/{site.uf}</p>
@@ -214,8 +231,8 @@ export default function Pagina() {
                 <BotaoWhats />
               </div>
               <ul className="numeros">
-                <li><strong>Desde {site.fundacao}</strong><span>no {end.bairro}</span></li>
-                <li><strong>{site.equipe.length} especialistas</strong><span>em áreas diferentes</span></li>
+                <li><strong>Desde <Conta de={site.fundacao - 20} ate={site.fundacao} /></strong><span>no {end.bairro}</span></li>
+                <li><strong><Conta ate={site.equipe.length} /> especialistas</strong><span>em áreas diferentes</span></li>
                 <li><strong>Convênios</strong><span>e particular</span></li>
               </ul>
             </div>
@@ -254,6 +271,7 @@ export default function Pagina() {
           <div className="wrap">
             <h2>Serviços e tratamentos</h2>
             <p className="lead">O que fazemos, em linguagem simples. A indicação de cada tratamento é sempre definida depois de uma avaliação.</p>
+            <CartoesTilt />
             <div className="grade grade-2 servicos">
               {tratamentos.map((t) => (
                 <article className="cartao cartao-hover revela" key={t.titulo}>
