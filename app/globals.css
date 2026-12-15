@@ -373,3 +373,12 @@ html:has(.menu-painel[open]) { overflow: hidden; } /* trava a rolagem da página
   .servicos .cartao::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(22rem circle at var(--x, 50%) var(--y, 50%), rgb(21 88 166 / 0.08), transparent 65%); opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
   .servicos .cartao:hover::before { opacity: 1; }
 }
+
+/* Números do hero contando (componente Conta em page.js): só CSS, via @property */
+@property --conta { syntax: "<integer>"; inherits: false; initial-value: 0; }
+.numeros .conta { color: inherit; font-size: inherit; } /* não herda o estilo de legenda de .numeros span */
+.conta::after { --conta: var(--ate); counter-reset: conta var(--conta); content: counter(conta); font-variant-numeric: tabular-nums; }
+@keyframes conta { from { --conta: var(--de); } }
+@media (prefers-reduced-motion: no-preference) {
+  .conta::after { animation: conta 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
+}

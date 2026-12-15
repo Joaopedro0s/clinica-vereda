@@ -67,6 +67,14 @@ const Trilha = ({ className = "", desenha = false, ...props }) => (
   </svg>
 );
 
+// Número que conta só com CSS (@property --conta em globals.css). Leitores de tela recebem o valor do .sr.
+const Conta = ({ de = 0, ate }) => (
+  <>
+    <span className="conta" aria-hidden="true" style={{ "--de": de, "--ate": ate }} />
+    <span className="sr">{ate}</span>
+  </>
+);
+
 const Ic = ({ i: Icone, className = "" }) => (
   <span className={`ic ${className}`} aria-hidden="true"><Icone size={22} strokeWidth={1.9} /></span>
 );
@@ -223,8 +231,8 @@ export default function Pagina() {
                 <BotaoWhats />
               </div>
               <ul className="numeros">
-                <li><strong>Desde {site.fundacao}</strong><span>no {end.bairro}</span></li>
-                <li><strong>{site.equipe.length} especialistas</strong><span>em áreas diferentes</span></li>
+                <li><strong>Desde <Conta de={site.fundacao - 20} ate={site.fundacao} /></strong><span>no {end.bairro}</span></li>
+                <li><strong><Conta ate={site.equipe.length} /> especialistas</strong><span>em áreas diferentes</span></li>
                 <li><strong>Convênios</strong><span>e particular</span></li>
               </ul>
             </div>
