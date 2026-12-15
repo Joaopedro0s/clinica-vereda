@@ -339,3 +339,13 @@ html:has(.menu-painel[open]) { overflow: hidden; } /* trava a rolagem da página
   .menu-painel[open] { animation: none; }
   .btn:hover, .btn:active, .cartao-hover:hover, .fab:hover { transform: none; }
 }
+
+/* Hero em cascata ao carregar: cada bloco do texto entra 90 ms depois do anterior. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in > div:first-child > * { animation: sobe 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .hero-in > div:first-child > :nth-child(2) { animation-delay: 90ms; }
+  .hero-in > div:first-child > :nth-child(3) { animation-delay: 180ms; }
+  .hero-in > div:first-child > :nth-child(4) { animation-delay: 270ms; }
+  .hero-in > div:first-child > :nth-child(5) { animation-delay: 360ms; }
+  .hero-in > div:first-child > :nth-child(6) { animation-delay: 450ms; }
+}
