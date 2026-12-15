@@ -365,3 +365,11 @@ html:has(.menu-painel[open]) { overflow: hidden; } /* trava a rolagem da página
 @media (prefers-reduced-motion: no-preference) {
   .selo { animation: pousa 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both; }
 }
+
+/* Cartões de serviço: inclinação suave e brilho que segue o cursor (coordenadas vêm de CartoesTilt.js) */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .servicos .cartao { position: relative; isolation: isolate; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  .servicos .cartao-hover:hover { transform: perspective(900px) translateY(-2px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  .servicos .cartao::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(22rem circle at var(--x, 50%) var(--y, 50%), rgb(21 88 166 / 0.08), transparent 65%); opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+  .servicos .cartao:hover::before { opacity: 1; }
+}

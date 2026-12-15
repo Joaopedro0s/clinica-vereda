@@ -6,6 +6,7 @@ import {
 import { site, whatsappLink } from "../lib/site.mjs";
 import AgendamentoForm from "./AgendamentoForm";
 import Acordeao from "./Acordeao";
+import CartoesTilt from "./CartoesTilt";
 import MenuCelular from "./MenuCelular";
 
 // Fotos de licença livre, já em WebP em public/fotos. Créditos no rodapé.
@@ -262,6 +263,7 @@ export default function Pagina() {
           <div className="wrap">
             <h2>Serviços e tratamentos</h2>
             <p className="lead">O que fazemos, em linguagem simples. A indicação de cada tratamento é sempre definida depois de uma avaliação.</p>
+            <CartoesTilt />
             <div className="grade grade-2 servicos">
               {tratamentos.map((t) => (
                 <article className="cartao cartao-hover revela" key={t.titulo}>
