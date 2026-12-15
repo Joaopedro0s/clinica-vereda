@@ -356,3 +356,12 @@ html:has(.menu-painel[open]) { overflow: hidden; } /* trava a rolagem da página
 @media (prefers-reduced-motion: no-preference) {
   .trilha-desenho { animation: desenha 2.4s ease-in-out 0.3s both; }
 }
+
+/* Selo de avaliação "pousa" uma vez, depois da foto */
+@keyframes pousa {
+  from { opacity: 0; transform: translateY(-14px) scale(1.12) rotate(-5deg); }
+  65% { opacity: 1; transform: translateY(2px) scale(0.98) rotate(1deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .selo { animation: pousa 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both; }
+}
